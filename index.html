@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>MotoX | Ingeniería sobre dos ruedas</title>
+
+  <!-- SEO -->
+  <meta name="description" content="MotoX es una web premium de motocicletas. Supersport, naked y adventure con diseño moderno e ingeniería aplicada.">
+  <meta name="author" content="MotoX">
+  <meta name="robots" content="index, follow">
+
+  <!-- Seguridad básica -->
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <meta http-equiv="X-Frame-Options" content="DENY">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+
+  <!-- Fuente -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #0a0d14;
+      --panel: #111827;
+      --border: #1f2937;
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --accent: #e10600;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', sans-serif;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at top, #1f2937 0%, transparent 60%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* HEADER */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(10,13,20,0.85);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      z-index: 1000;
+    }
+
+    nav {
+      max-width: 1200px;
+      margin: auto;
+      padding: 1.2rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    nav h1 {
+      font-size: 1.3rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+
+    nav a {
+      color: var(--text);
+      text-decoration: none;
+      margin-left: 1.6rem;
+      font-weight: 500;
+      opacity: .85;
+    }
+
+    nav a:hover {
+      opacity: 1;
+      color: var(--accent);
+    }
+
+    /* MAIN */
+    main {
+      margin-top: 90px;
+    }
+
+    section {
+      max-width: 1200px;
+      margin: auto;
+      padding: 90px 25px;
+    }
+
+    /* HERO */
+    .hero {
+      min-height: 85vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .hero h2 {
+      font-size: clamp(2.8rem, 5vw, 4.2rem);
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    .hero p {
+      max-width: 700px;
+      margin-top: 25px;
+      font-size: 1.15rem;
+      color: var(--muted);
+    }
+
+    .cta {
+      margin-top: 35px;
+      display: inline-block;
+      width: fit-content;
+      padding: 14px 32px;
+      background: var(--accent);
+      color: white;
+      text-decoration: none;
+      border-radius: 999px;
+      font-weight: 600;
+      transition: transform .2s, box-shadow .2s;
+    }
+
+    .cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 20px 40px rgba(225,6,0,.4);
+    }
+
+    /* TITLES */
+    h3.section-title {
+      text-align: center;
+      font-size: 2.6rem;
+      margin-bottom: 15px;
+    }
+
+    .section-desc {
+      text-align: center;
+      color: var(--muted);
+      margin-bottom: 60px;
+    }
+
+    /* GRID */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 35px;
+    }
+
+    article.card {
+      background: linear-gradient(180deg, #111827, #020617);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      transition: transform .3s ease, box-shadow .3s ease;
+    }
+
+    article.card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 30px 60px rgba(0,0,0,.6);
+    }
+
+    .card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+    }
+
+    .card .content {
+      padding: 25px;
+    }
+
+    .card h4 {
+      margin-bottom: 8px;
+      font-size: 1.3rem;
+    }
+
+    .card p {
+      font-size: .95rem;
+      color: var(--muted);
+    }
+
+    /* INFO */
+    .info {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 30px;
+      text-align: center;
+    }
+
+    .info div {
+      background: linear-gradient(180deg, #111827, #020617);
+      border: 1px solid var(--border);
+      padding: 40px 30px;
+      border-radius: 18px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      background: #020617;
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--muted);
+      font-size: .9rem;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <nav>
+    <h1>MotoX</h1>
+    <div>
+      <a href="#inicio">Inicio</a>
+      <a href="#catalogo">Catálogo</a>
+      <a href="#ingenieria">Ingeniería</a>
+      <a href="#servicios">Servicios</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+
+<section id="inicio" class="hero">
+  <h2>Motocicletas.<br>Ingeniería pura.</h2>
+  <p>
+    MotoX es un proyecto web premium centrado exclusivamente en motocicletas:
+    supersport, naked y adventure. Diseño moderno y tecnología real.
+  </p>
+  <a href="#catalogo" class="cta">Ver motos</a>
+</section>
+
+<section id="catalogo">
+  <h3 class="section-title">Catálogo de motos</h3>
+  <p class="section-desc">Tres filosofías, una pasión</p>
+
+  <div class="grid">
+    <article class="card">
+      <img src="https://images.unsplash.com/photo-1603386329225-868f9b1ee6c9?auto=format&fit=crop&w=900&q=80" alt="Yamaha YZF-R7">
+      <div class="content">
+        <h4>Supersport</h4>
+        <p>Motos deportivas carenadas, alto régimen y chasis enfocado a precisión y circuito.</p>
+      </div>
+    </article>
+
+    <article class="card">
+      <img src="https://images.unsplash.com/photo-1518655048521-f130df041f66?auto=format&fit=crop&w=900&q=80" alt="Naked">
+      <div class="content">
+        <h4>Naked</h4>
+        <p>Diseño agresivo, par motor inmediato y control total para carretera y ciudad.</p>
+      </div>
+    </article>
+
+    <article class="card">
+      <img src="https://images.unsplash.com/photo-1525160354320-d8e92641c563?auto=format&fit=crop&w=900&q=80" alt="Adventure">
+      <div class="content">
+        <h4>Adventure</h4>
+        <p>Motocicletas para largas distancias, confort, electrónica avanzada y versatilidad total.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="ingenieria">
+  <h3 class="section-title">Ingeniería aplicada</h3>
+  <p class="section-desc">Tecnología real en motocicletas modernas</p>
+
+  <div class="info">
+    <div>
+      <h4>Electrónica</h4>
+      <p>IMU, ABS en curva, control de tracción y ride-by-wire.</p>
+    </div>
+    <div>
+      <h4>Motor</h4>
+      <p>Configuraciones bicilíndricas, tricilíndricas y bóxer.</p>
+    </div>
+    <div>
+      <h4>Chasis</h4>
+      <p>Aluminio, acero y geometrías optimizadas para estabilidad y agilidad.</p>
+    </div>
+  </div>
+</section>
+
+<section id="servicios">
+  <h3 class="section-title">Servicios</h3>
+  <p class="section-desc">Todo alrededor de la moto</p>
+
+  <div class="info">
+    <div>
+      <h4>Financiación</h4>
+      <p>Planes adaptados a cada tipo de motocicleta.</p>
+    </div>
+    <div>
+      <h4>Taller</h4>
+      <p>Mantenimiento, diagnosis electrónica y puesta a punto.</p>
+    </div>
+    <div>
+      <h4>Equipamiento</h4>
+      <p>Cascos, chaquetas, protecciones y accesorios.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  © 2026 MotoX — Proyecto web exclusivo de motocicletas
+</footer>
+
+</body>
+</html>
